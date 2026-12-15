@@ -1,0 +1,180 @@
+@use "abstracts" as a;
+
+// Oak slats and a brass rail. The wall keeps its daylight colors in the dark theme, like the
+// photographs, so a black hoodie never disappears into it.
+.hanging-panel {
+  --panel-oak: oklch(83% 0.035 75deg);
+  --panel-oak-light: oklch(87% 0.03 78deg);
+  --panel-groove: oklch(68% 0.04 70deg);
+  --panel-brass: oklch(62% 0.095 78deg);
+  --panel-brass-light: oklch(86% 0.07 88deg);
+  --panel-shadow: oklch(30% 0.03 60deg / 34%);
+  --panel-paper: oklch(98.5% 0.006 85deg);
+  --panel-ink: oklch(19% 0.008 60deg);
+  --panel-column: 9.5rem;
+  --panel-rail-y: 2.75rem;
+
+  margin-block-end: calc(var(--spacing) * 8);
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--panel-oak-light) 0,
+    var(--panel-oak) 4.75rem,
+    var(--panel-groove) 4.75rem,
+    var(--panel-groove) 5rem
+  );
+  box-shadow: inset 0 -1rem 2rem -1.5rem var(--panel-shadow);
+
+  @include a.breakpoint("lg") {
+    --panel-column: minmax(0, 1fr);
+  }
+
+  // A phone slides along the rail; a wide screen shows all of it.
+  &__scroller {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  &__wall {
+    position: relative;
+    inline-size: max-content;
+    min-inline-size: 100%;
+
+    @include a.breakpoint("lg") {
+      inline-size: 100%;
+    }
+  }
+
+  &__wall::before {
+    position: absolute;
+    inset-block-start: var(--panel-rail-y);
+    inset-inline: 0;
+    block-size: 0.625rem;
+    background: linear-gradient(var(--panel-brass-light), var(--panel-brass) 60%);
+    box-shadow: 0 0.6rem 0.5rem -0.1rem var(--panel-shadow);
+    content: "";
+  }
+
+  &__rail,
+  &__shelf {
+    display: grid;
+    position: relative;
+    grid-auto-columns: var(--panel-column);
+    grid-auto-flow: column;
+    gap: calc(var(--spacing) * 4);
+    max-inline-size: var(--app-content-max-width);
+    margin: 0 auto;
+    padding: 0 var(--app-gutter);
+    list-style: none;
+  }
+
+  &__rail {
+    padding-block: calc(var(--panel-rail-y) - 0.3rem) calc(var(--spacing) * 8);
+  }
+
+  &__item {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: calc(var(--spacing) * 3);
+    block-size: 100%;
+    color: var(--panel-ink);
+    text-decoration: none;
+
+    @include a.focus-ring(2px);
+  }
+
+  &__swing {
+    display: block;
+    transform-origin: 50% 0;
+
+    @include a.motion-safe {
+      transition: transform 700ms cubic-bezier(0.3, 1.8, 0.5, 1);
+    }
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    &__item:hover &__swing {
+      transform: rotate(2.5deg);
+    }
+
+    li:nth-child(even) > &__item:hover &__swing {
+      transform: rotate(-2.5deg);
+    }
+  }
+
+  &__hanger {
+    display: block;
+    inline-size: 100%;
+    fill: none;
+    stroke: var(--panel-brass);
+    stroke-linecap: round;
+    stroke-width: 5;
+  }
+
+  &__garment {
+    display: block;
+    position: relative;
+    inline-size: 100%;
+    block-size: auto;
+    margin-block-start: -20%;
+    filter: drop-shadow(0.35rem 0.6rem 0.45rem var(--panel-shadow));
+  }
+
+  &__garment--pants {
+    inline-size: 74%;
+    margin-block-start: -13%;
+    margin-inline: auto;
+  }
+
+  &__shelf {
+    grid-auto-columns: minmax(var(--panel-column), 11rem);
+    justify-content: center;
+    padding-block: calc(var(--spacing) * 4) calc(var(--spacing) * 8);
+
+    @include a.breakpoint("lg") {
+      grid-auto-columns: minmax(0, 13rem);
+    }
+  }
+
+  &__shelf::before {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 8.5rem;
+    block-size: 0.75rem;
+    background: linear-gradient(var(--panel-brass-light), var(--panel-brass));
+    box-shadow: 0 0.7rem 0.6rem var(--panel-shadow);
+    content: "";
+  }
+
+  &__stand {
+    display: flex;
+    align-items: end;
+    block-size: 7.6rem;
+    margin-block-end: calc(var(--spacing) * 4);
+  }
+
+  &__sneaker {
+    position: relative;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+    object-position: 50% 100%;
+    filter: drop-shadow(0 0.3rem 0.25rem var(--panel-shadow));
+  }
+
+  &__tag {
+    display: grid;
+    gap: calc(var(--spacing) * 0.5);
+    padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
+    border-radius: var(--radius-sm);
+    background-color: var(--panel-paper);
+    font-size: var(--text-sm);
+    box-shadow: 0 0.2rem 0.4rem var(--panel-shadow);
+  }
+
+  &__name {
+    overflow: hidden;
+    font-weight: var(--font-weight-medium);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

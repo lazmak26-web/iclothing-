@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="icon-title">
+  <title id="icon-title">iclothing</title>
+  <rect width="64" height="64" rx="6" fill="#1d1a17"/>
+  <rect x="5" y="5" width="54" height="54" rx="3" fill="none" stroke="#b89a5e" stroke-width="1"/>
+  <path d="M27 27h7.5v17H39v3H25v-3h5V30h-3zM29.5 17h5v5h-5z" fill="#faf8f4"/>
+</svg>

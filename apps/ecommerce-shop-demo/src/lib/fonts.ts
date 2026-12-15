@@ -24,3 +24,11 @@ export const serif = localFont({
   display: "swap",
   variable: "--app-font-serif",
 });
+
+// The brush script of the store's name, and nothing else.
+export const script = localFont({
+  src: "../../node_modules/@fontsource/mr-dafoe/files/mr-dafoe-latin-400-normal.woff2",
+  weight: "400",
+  display: "swap",
+  variable: "--app-font-script",
+});

@@ -19,8 +19,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { BrandLogo } from "@/components/brand-logo/brand-logo";
 import { CartSheet } from "@/components/cart/cart-sheet";
-import { CurrencySwitcher } from "@/components/currency/currency-switcher";
-import { sans } from "@/lib/fonts";
 import { href, type Path } from "@/lib/routes";
 import { site } from "@/lib/site";
 import "./site-header.scss";
@@ -118,7 +116,7 @@ export function SiteHeader() {
     <Navbar sticky collapse="lg" className="site-header">
       <NavbarBrand>
         <Link className="site-header__brand" href="/" aria-label={`${site.name}, home`}>
-          <BrandLogo name={site.name} fontFamily={sans.style.fontFamily} />
+          <BrandLogo />
         </Link>
       </NavbarBrand>
 
@@ -190,13 +188,7 @@ export function SiteHeader() {
       </NavbarNav>
 
       <NavbarActions className="site-header__actions">
-        <CurrencySwitcher />
-        <Button
-          asChild
-          intent="ghost"
-          aria-label="Search the store"
-          className="site-header__search"
-        >
+        <Button asChild intent="ghost" aria-label="Search the store">
           <Link href="/search">
             <SearchIcon size={22} />
           </Link>

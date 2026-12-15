@@ -11,8 +11,9 @@
     "analyze": "next analyze"
   },
   "dependencies": {
-    "@fontsource-variable/cormorant-garamond": "^5.3.1",
-    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource-variable/cormorant-garamond": "catalog:",
+    "@fontsource-variable/manrope": "catalog:",
+    "@fontsource/mr-dafoe": "catalog:",
     "@nuvui/icons": "catalog:",
     "@nuvui/react": "catalog:",
     "@opentelemetry/api": "catalog:",

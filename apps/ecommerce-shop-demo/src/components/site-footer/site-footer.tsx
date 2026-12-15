@@ -1,6 +1,7 @@
 import { GemIcon, RotateCcwIcon, ShieldCheckIcon, TruckIcon } from "@nuvui/icons";
 import { Separator } from "@nuvui/react";
 import Link from "next/link";
+import { BrandLogo } from "@/components/brand-logo/brand-logo";
 import { Money } from "@/components/currency/money";
 import { NewsletterForm } from "@/components/newsletter/newsletter-form";
 import { href } from "@/lib/routes";
@@ -72,7 +73,9 @@ export function SiteFooter() {
       <Separator className="site-footer__rule" />
 
       <div className="site-footer__base">
-        <p className="site-footer__wordmark">{site.name}</p>
+        <p className="site-footer__wordmark">
+          <BrandLogo />
+        </p>
         <p className="site-footer__legal">
           A demonstration storefront built with Next.js and nuvui. Prices in US dollars.
         </p>

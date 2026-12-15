@@ -5,6 +5,9 @@ packages:
 # One version of each shared dependency for the whole repo. Packages depend on "catalog:".
 # turbo is pinned in the root package.json instead: the Dockerfile reads it from there.
 catalog:
+  "@fontsource-variable/cormorant-garamond": ^5.3.1
+  "@fontsource-variable/manrope": ^5.3.2
+  "@fontsource/mr-dafoe": ^5.3.1
   "@biomejs/biome": 2.5.15
   "@nuvui/icons": 0.1.0
   "@nuvui/react": 0.7.0

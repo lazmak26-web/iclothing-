@@ -4,7 +4,7 @@ import { cx } from "@/lib/cx";
 import "./price.scss";
 
 interface PriceProps {
-  /** In US dollars; shown in the visitor's display currency. */
+  /** In US dollars. */
   price: number;
   compareAtPrice?: number | undefined;
   size?: "sm" | "md" | "lg";

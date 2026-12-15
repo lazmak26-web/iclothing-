@@ -50,15 +50,6 @@
     margin-inline-start: auto;
   }
 
-  // On the narrowest phones search lives in the menu panel, leaving room for the currency.
-  &__search {
-    display: none;
-
-    @include a.breakpoint("sm") {
-      display: inline-flex;
-    }
-  }
-
   &__panel {
     display: grid;
     grid-template-columns: minmax(10rem, 1fr) 13.75rem;

@@ -3,18 +3,15 @@ import "@/styles/globals.scss";
 
 import { Toaster } from "@nuvui/react";
 import type { Metadata, Viewport } from "next";
-import { cookies, headers } from "next/headers";
-import { AnnouncementBar } from "@/components/announcement-bar/announcement-bar";
+import { headers } from "next/headers";
 import { CartProvider } from "@/components/cart/cart-provider";
-import { CurrencyProvider } from "@/components/currency/currency-provider";
 import { JsonLd } from "@/components/json-ld/json-ld";
 import { NonceProvider } from "@/components/nonce-provider/nonce-provider";
 import { SiteFooter } from "@/components/site-footer/site-footer";
 import { SiteHeader } from "@/components/site-header/site-header";
 import { SmoothScroll } from "@/components/smooth-scroll/smooth-scroll";
 import { siteUrl } from "@/env";
-import { CURRENCY_COOKIE, parseCurrency } from "@/lib/currency";
-import { sans, serif } from "@/lib/fonts";
+import { sans, script, serif } from "@/lib/fonts";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -74,33 +71,28 @@ export const instant = false;
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const nonce = (await headers()).get("x-nonce") ?? "";
-  // The display currency the visitor chose last time, so the server renders their prices.
-  const currency = parseCurrency((await cookies()).get(CURRENCY_COOKIE)?.value);
 
   return (
     <html
       lang="en"
       data-theme="light"
       data-density="comfortable"
-      className={`${sans.variable} ${serif.variable}`}
+      className={`${sans.variable} ${serif.variable} ${script.variable}`}
     >
       <body>
         <NonceProvider nonce={nonce}>
-          <CurrencyProvider initialCurrency={currency}>
-            <CartProvider>
-              <a className="skip-link" href="#main">
-                Skip to content
-              </a>
-              <AnnouncementBar />
-              <SiteHeader />
-              <main id="main" className="site-main" tabIndex={-1}>
-                {children}
-              </main>
-              <SiteFooter />
-              <Toaster />
-              <SmoothScroll />
-            </CartProvider>
-          </CurrencyProvider>
+          <CartProvider>
+            <a className="skip-link" href="#main">
+              Skip to content
+            </a>
+            <SiteHeader />
+            <main id="main" className="site-main" tabIndex={-1}>
+              {children}
+            </main>
+            <SiteFooter />
+            <Toaster />
+            <SmoothScroll />
+          </CartProvider>
         </NonceProvider>
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
       </body>

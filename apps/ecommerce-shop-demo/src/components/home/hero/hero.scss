@@ -106,7 +106,14 @@
   &__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: calc(var(--spacing) * 3);
+    gap: calc(var(--spacing) * 2);
     padding-block-start: calc(var(--spacing) * 2);
+
+    // Keeps the two side by side on a phone.
+    --nuv-button-padding-inline: calc(var(--spacing) * 3);
+
+    @include a.breakpoint("sm") {
+      --nuv-button-padding-inline: calc(var(--spacing) * 7);
+    }
   }
 }

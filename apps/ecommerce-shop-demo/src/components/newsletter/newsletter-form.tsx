@@ -1,6 +1,5 @@
 "use client";
 
-import { ArrowRightIcon } from "@nuvui/icons";
 import {
   Button,
   Field,
@@ -12,6 +11,7 @@ import {
   toast,
 } from "@nuvui/react";
 import { useActionState, useEffect } from "react";
+import { CtaLabel } from "@/components/cta/cta-label";
 import { type NewsletterState, subscribe } from "./actions";
 import "./newsletter-form.scss";
 
@@ -45,9 +45,8 @@ export function NewsletterForm() {
               key={state.status === "subscribed" ? "sent" : "draft"}
             />
           </FieldControl>
-          <Button type="submit" disabled={pending}>
-            {pending ? "Joining…" : "Join"}
-            <ArrowRightIcon size={16} />
+          <Button type="submit" className="cta" disabled={pending}>
+            <CtaLabel>{pending ? "Joining…" : "Join"}</CtaLabel>
           </Button>
         </div>
         {error ? (

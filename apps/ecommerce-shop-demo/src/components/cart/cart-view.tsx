@@ -17,6 +17,7 @@ import {
   Separator,
 } from "@nuvui/react";
 import Link from "next/link";
+import { CtaLabel } from "@/components/cta/cta-label";
 import { Price } from "@/components/price/price";
 import { site } from "@/lib/site";
 import { CartLineItem } from "./cart-line-item";
@@ -44,8 +45,10 @@ export function CartView() {
           Pieces you add are kept here on this device while you shop.
         </EmptyDescription>
         <EmptyActions>
-          <Button asChild>
-            <Link href="/collections/new-arrivals">Shop new arrivals</Link>
+          <Button asChild className="cta">
+            <Link href="/collections/new-arrivals">
+              <CtaLabel>Shop new arrivals</CtaLabel>
+            </Link>
           </Button>
           <Button asChild intent="secondary">
             <Link href="/collections/bestsellers">Bestsellers</Link>

@@ -13,6 +13,7 @@ import {
 import { useId, useState } from "react";
 import { useCartDrawer } from "@/components/cart/cart-provider";
 import { cart, maxQuantity } from "@/components/cart/cart-store";
+import { CtaLabel } from "@/components/cta/cta-label";
 import { SIZES, type Size } from "@/lib/catalog/types";
 import "./product-purchase.scss";
 
@@ -107,9 +108,11 @@ export function ProductPurchase({ product, defaultSize }: ProductPurchaseProps) 
             onValueChange={(value) => setQuantity(value ?? 1)}
           />
         </div>
-        <Button size="lg" className="product-purchase__add" onClick={add}>
-          <ShoppingBagIcon size={18} />
-          Add to bag
+        <Button size="lg" className="cta product-purchase__add" onClick={add}>
+          <CtaLabel arrow={false}>
+            <ShoppingBagIcon size={18} />
+            Add to bag
+          </CtaLabel>
         </Button>
       </div>
     </div>

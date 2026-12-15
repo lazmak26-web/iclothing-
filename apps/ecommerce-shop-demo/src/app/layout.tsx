@@ -11,6 +11,7 @@ import { JsonLd } from "@/components/json-ld/json-ld";
 import { NonceProvider } from "@/components/nonce-provider/nonce-provider";
 import { SiteFooter } from "@/components/site-footer/site-footer";
 import { SiteHeader } from "@/components/site-header/site-header";
+import { SmoothScroll } from "@/components/smooth-scroll/smooth-scroll";
 import { siteUrl } from "@/env";
 import { CURRENCY_COOKIE, parseCurrency } from "@/lib/currency";
 import { sans, serif } from "@/lib/fonts";
@@ -81,8 +82,6 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       data-theme="light"
       data-density="comfortable"
-      // Lets Next turn smooth scrolling off while it changes route.
-      data-scroll-behavior="smooth"
       className={`${sans.variable} ${serif.variable}`}
     >
       <body>
@@ -99,6 +98,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
               </main>
               <SiteFooter />
               <Toaster />
+              <SmoothScroll />
             </CartProvider>
           </CurrencyProvider>
         </NonceProvider>

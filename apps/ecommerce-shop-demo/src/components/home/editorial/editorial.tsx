@@ -1,7 +1,7 @@
-import { ArrowRightIcon } from "@nuvui/icons";
 import { Button } from "@nuvui/react";
 import Image from "next/image";
 import Link from "next/link";
+import { CtaLabel } from "@/components/cta/cta-label";
 import { ProductCard } from "@/components/product-card/product-card";
 import type { Product, ProductImage } from "@/lib/catalog/types";
 import { cx } from "@/lib/cx";
@@ -47,10 +47,9 @@ export function Editorial({
           {title}
         </h2>
         <p className="editorial__body">{body}</p>
-        <Button asChild intent="secondary" className="editorial__cta">
+        <Button asChild intent="secondary" className="cta cta--quiet editorial__cta">
           <Link href={href(cta.href)}>
-            {cta.label}
-            <ArrowRightIcon size={16} />
+            <CtaLabel>{cta.label}</CtaLabel>
           </Link>
         </Button>
         <ul className="editorial__products" aria-label={`Pieces from ${title}`}>

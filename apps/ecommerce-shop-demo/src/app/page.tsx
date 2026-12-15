@@ -6,6 +6,7 @@ import { Hero } from "@/components/home/hero/hero";
 import { Manifesto } from "@/components/home/manifesto/manifesto";
 import { SplitBanners } from "@/components/home/split-banners/split-banners";
 import { Testimonials } from "@/components/home/testimonials/testimonials";
+import { HomeMotion } from "@/components/home-motion/home-motion";
 import { JsonLd } from "@/components/json-ld/json-ld";
 import { ProductGrid } from "@/components/product-grid/product-grid";
 import { ProductRail } from "@/components/product-rail/product-rail";
@@ -103,6 +104,8 @@ export default async function HomePage() {
       <Manifesto />
 
       <Testimonials />
+
+      <HomeMotion />
 
       <JsonLd data={itemListJsonLd("New arrivals", newArrivals)} />
     </>

@@ -12,12 +12,7 @@
   }
 
   html {
-    scroll-padding-block-start: calc(var(--app-header-height) + var(--spacing) * 4);
     text-size-adjust: 100%;
-
-    @include a.motion-safe {
-      scroll-behavior: smooth;
-    }
   }
 
   body {
@@ -30,6 +25,12 @@
     text-rendering: optimizelegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  // Keeps an anchor or a focused control clear of the sticky header. Padding on <html> would
+  // do it too, but then focusing the header's own buttons scrolls the page to its top.
+  main :is([id], a, button, input) {
+    scroll-margin-block-start: calc(var(--app-header-height) + var(--spacing) * 4);
   }
 
   h1,

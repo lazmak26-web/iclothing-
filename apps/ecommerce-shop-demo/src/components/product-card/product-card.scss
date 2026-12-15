@@ -63,6 +63,17 @@
     }
   }
 
+  // A tap is felt at once on a phone.
+  @include a.motion-safe {
+    &__frame {
+      transition: transform 200ms var(--ease-out);
+    }
+
+    &__link:active &__frame {
+      transform: scale(0.98);
+    }
+  }
+
   &__badges {
     display: flex;
     position: absolute;

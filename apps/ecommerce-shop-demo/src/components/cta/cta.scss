@@ -1,0 +1,85 @@
+@use "abstracts" as a;
+
+// Added to a nuvui Button, with a CtaLabel inside it.
+.cta {
+  --cta-flood: var(--app-color-neon);
+  --cta-flood-ink: var(--app-color-neon-foreground);
+
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+
+  &--quiet {
+    --cta-flood: var(--color-primary);
+    --cta-flood-ink: var(--color-primary-foreground);
+  }
+
+  &__dot {
+    position: relative;
+    z-index: -1;
+    flex: none;
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-radius: var(--radius-full);
+    background-color: var(--cta-flood);
+  }
+
+  &__text {
+    display: inline-flex;
+    gap: calc(var(--spacing) * 2);
+    align-items: center;
+  }
+
+  &__arrow {
+    display: inline-grid;
+    overflow: hidden;
+  }
+
+  &__arrow-out,
+  &__arrow-in {
+    grid-area: 1 / 1;
+  }
+
+  &__arrow-in {
+    transform: translateX(-110%);
+  }
+
+  @include a.motion-safe {
+    transition: color 200ms var(--ease-out);
+
+    &__dot,
+    &__arrow-out,
+    &__arrow-in {
+      transition: transform 300ms var(--ease-out);
+    }
+  }
+
+  &:focus-visible,
+  &:active {
+    color: var(--cta-flood-ink);
+  }
+
+  &:focus-visible &__dot,
+  &:active &__dot {
+    transform: scale(90);
+  }
+
+  // Only where the pointer can hover: on a touch screen :hover sticks after a tap.
+  @media (hover: hover) {
+    &:hover {
+      color: var(--cta-flood-ink);
+    }
+
+    &:hover &__dot {
+      transform: scale(90);
+    }
+
+    &:hover &__arrow-out {
+      transform: translateX(110%);
+    }
+
+    &:hover &__arrow-in {
+      transform: none;
+    }
+  }
+}

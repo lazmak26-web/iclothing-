@@ -1,8 +1,8 @@
-import { ArrowRightIcon } from "@nuvui/icons";
 import { Button, Separator } from "@nuvui/react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { CtaLabel } from "@/components/cta/cta-label";
 import { JsonLd } from "@/components/json-ld/json-ld";
 import { SiteBreadcrumb } from "@/components/site-breadcrumb/site-breadcrumb";
 import { pageMetadata } from "@/lib/metadata";
@@ -110,10 +110,9 @@ export default function AboutPage() {
         <Separator className="about__rule" />
         <div className="about__cta">
           <p className="about__cta-text">See what the atelier is making this season.</p>
-          <Button asChild size="lg">
+          <Button asChild size="lg" className="cta">
             <Link href="/collections/new-arrivals">
-              Shop new arrivals
-              <ArrowRightIcon size={16} />
+              <CtaLabel>Shop new arrivals</CtaLabel>
             </Link>
           </Button>
         </div>

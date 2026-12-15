@@ -1,6 +1,7 @@
 import { Button } from "@nuvui/react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CtaLabel } from "@/components/cta/cta-label";
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -17,8 +18,10 @@ export default function NotFound() {
         link may be out of date.
       </p>
       <div className="page__actions">
-        <Button asChild>
-          <Link href="/collections/new-arrivals">Shop new arrivals</Link>
+        <Button asChild className="cta">
+          <Link href="/collections/new-arrivals">
+            <CtaLabel>Shop new arrivals</CtaLabel>
+          </Link>
         </Button>
         <Button asChild intent="secondary">
           <Link href="/">Back to the house</Link>

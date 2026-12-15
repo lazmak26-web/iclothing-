@@ -21,6 +21,7 @@ import {
   SheetTrigger,
 } from "@nuvui/react";
 import Link from "next/link";
+import { CtaLabel } from "@/components/cta/cta-label";
 import { Price } from "@/components/price/price";
 import { CartLineItem } from "./cart-line-item";
 import { useCartDrawer } from "./cart-provider";
@@ -77,8 +78,10 @@ export function CartSheet() {
               </EmptyDescription>
               <EmptyActions>
                 <SheetClose asChild>
-                  <Button asChild>
-                    <Link href="/collections/new-arrivals">Shop new arrivals</Link>
+                  <Button asChild className="cta">
+                    <Link href="/collections/new-arrivals">
+                      <CtaLabel>Shop new arrivals</CtaLabel>
+                    </Link>
                   </Button>
                 </SheetClose>
               </EmptyActions>

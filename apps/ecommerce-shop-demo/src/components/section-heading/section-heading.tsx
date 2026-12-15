@@ -41,7 +41,7 @@ export function SectionHeading({
       {action && (
         <Link className="section-heading__action" href={href(action.href)}>
           {action.label}
-          <ArrowRightIcon size={16} />
+          <ArrowRightIcon size={16} className="section-heading__arrow" />
         </Link>
       )}
     </header>

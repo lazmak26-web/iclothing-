@@ -82,12 +82,18 @@
     @include a.focus-ring(2px);
   }
 
+  // Turned by home-motion.tsx, around the hook on the rail.
+  &__sway {
+    display: block;
+    transform-origin: 50% 0.6rem;
+  }
+
   &__swing {
     display: block;
     transform-origin: 50% 0;
 
     @include a.motion-safe {
-      transition: transform 700ms cubic-bezier(0.3, 1.8, 0.5, 1);
+      transition: transform 700ms var(--ease-out);
     }
   }
 

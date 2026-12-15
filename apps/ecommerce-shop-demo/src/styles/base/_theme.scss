@@ -49,6 +49,10 @@
   --app-color-canvas: oklch(93.5% 0.004 80deg);
   --app-color-canvas-foreground: oklch(19% 0.008 60deg);
 
+  // The violet of the neon logo, dark enough to carry white text.
+  --app-color-neon: oklch(50% 0.24 300deg);
+  --app-color-neon-foreground: oklch(99% 0.005 300deg);
+
   // For text laid over a photograph.
   --app-color-inverse: oklch(98.2% 0.005 85deg);
   --app-color-scrim: oklch(14% 0.008 60deg / 72%);

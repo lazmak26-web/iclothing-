@@ -41,18 +41,20 @@ export function HangingPanel({
             {hanging.map(({ product, image }, index) => (
               <li key={product.handle}>
                 <Link className="hanging-panel__item" href={href(`/products/${product.handle}`)}>
-                  <span className="hanging-panel__swing">
-                    <Hanger clips={product.category === "pants"} />
-                    <Image
-                      className={`hanging-panel__garment hanging-panel__garment--${product.category}`}
-                      src={image.src}
-                      alt={product.images[0]?.alt ?? product.title}
-                      width={image.width}
-                      height={image.height}
-                      sizes="(min-width: 64rem) 12vw, 38vw"
-                      preload={index < 3}
-                      loading={index < 3 ? "eager" : "lazy"}
-                    />
+                  <span className="hanging-panel__sway">
+                    <span className="hanging-panel__swing">
+                      <Hanger clips={product.category === "pants"} />
+                      <Image
+                        className={`hanging-panel__garment hanging-panel__garment--${product.category}`}
+                        src={image.src}
+                        alt={product.images[0]?.alt ?? product.title}
+                        width={image.width}
+                        height={image.height}
+                        sizes="(min-width: 64rem) 12vw, 38vw"
+                        preload={index < 3}
+                        loading={index < 3 ? "eager" : "lazy"}
+                      />
+                    </span>
                   </span>
                   <Tag product={product} />
                 </Link>

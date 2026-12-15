@@ -57,7 +57,7 @@
     gap: calc(var(--spacing) * 2);
     align-items: center;
     min-block-size: var(--nuv-touch-size);
-    border-block-end: 1px solid currentcolor;
+    background: linear-gradient(currentcolor, currentcolor) 0 100% / 100% 1px no-repeat;
     color: inherit;
     font-size: var(--text-sm);
     letter-spacing: 0.06em;
@@ -65,10 +65,25 @@
     white-space: nowrap;
 
     @include a.hover {
-      color: var(--color-muted-foreground);
+      color: var(--app-color-neon);
     }
 
     @include a.focus-ring;
+  }
+
+  @include a.motion-safe {
+    &__action,
+    &__arrow {
+      transition:
+        color 200ms var(--ease-out),
+        transform 200ms var(--ease-out);
+    }
+
+    @media (hover: hover) {
+      &__action:hover &__arrow {
+        transform: translateX(0.25rem);
+      }
+    }
   }
 }
 

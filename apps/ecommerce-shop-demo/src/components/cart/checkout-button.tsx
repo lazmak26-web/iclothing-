@@ -1,14 +1,16 @@
 "use client";
 
-import { ArrowRightIcon, LockIcon } from "@nuvui/icons";
+import { LockIcon } from "@nuvui/icons";
 import { Button, toast } from "@nuvui/react";
+import { CtaLabel } from "@/components/cta/cta-label";
+import { cx } from "@/lib/cx";
 
 // The demo has no payment provider. Point this at Shopify's checkout URL, a Stripe Checkout
 // session created in a Server Action, or your own flow.
 export function CheckoutButton({ className }: { className?: string }) {
   return (
     <Button
-      className={className}
+      className={cx("cta", className)}
       size="lg"
       onClick={() =>
         toast("Checkout isn't connected yet", {
@@ -18,9 +20,10 @@ export function CheckoutButton({ className }: { className?: string }) {
         })
       }
     >
-      <LockIcon size={16} />
-      Secure checkout
-      <ArrowRightIcon size={16} />
+      <CtaLabel>
+        <LockIcon size={16} />
+        Secure checkout
+      </CtaLabel>
     </Button>
   );
 }

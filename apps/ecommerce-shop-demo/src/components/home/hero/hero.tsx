@@ -1,7 +1,7 @@
-import { ArrowRightIcon } from "@nuvui/icons";
 import { Button, TextReveal } from "@nuvui/react";
 import Image from "next/image";
 import Link from "next/link";
+import { CtaLabel } from "@/components/cta/cta-label";
 import "./hero.scss";
 
 export function Hero() {
@@ -50,14 +50,15 @@ export function Hero() {
           city. Made in limited runs, and made to last.
         </p>
         <div className="hero__actions">
-          <Button asChild size="lg">
+          <Button asChild size="lg" className="cta">
             <Link href="/collections/women">
-              Shop women
-              <ArrowRightIcon size={16} />
+              <CtaLabel>Shop women</CtaLabel>
             </Link>
           </Button>
-          <Button asChild size="lg" intent="secondary">
-            <Link href="/collections/men">Shop men</Link>
+          <Button asChild size="lg" intent="secondary" className="cta cta--quiet">
+            <Link href="/collections/men">
+              <CtaLabel>Shop men</CtaLabel>
+            </Link>
           </Button>
         </div>
       </div>

@@ -17,8 +17,10 @@ import {
 } from "@nuvui/react";
 import Image from "next/image";
 import Link from "next/link";
+import { BrandLogo } from "@/components/brand-logo/brand-logo";
 import { CartSheet } from "@/components/cart/cart-sheet";
 import { CurrencySwitcher } from "@/components/currency/currency-switcher";
+import { sans } from "@/lib/fonts";
 import { href, type Path } from "@/lib/routes";
 import { site } from "@/lib/site";
 import "./site-header.scss";
@@ -116,7 +118,7 @@ export function SiteHeader() {
     <Navbar sticky collapse="lg" className="site-header">
       <NavbarBrand>
         <Link className="site-header__brand" href="/" aria-label={`${site.name}, home`}>
-          {site.name}
+          <BrandLogo name={site.name} fontFamily={sans.style.fontFamily} />
         </Link>
       </NavbarBrand>
 

@@ -58,6 +58,10 @@
     {
       "includes": ["**/*.test.ts", "**/*.test.tsx", "**/*.test-d.ts"],
       "linter": { "domains": { "test": "recommended" } }
+    },
+    {
+      "includes": ["**/components/neon-logo/neon-logo.jsx"],
+      "linter": { "enabled": false }
     }
   ]
 }

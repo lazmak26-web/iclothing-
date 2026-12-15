@@ -1,0 +1,17 @@
+@use "abstracts" as a;
+
+.brand-logo {
+  display: grid;
+  align-items: center;
+  inline-size: 9rem;
+  block-size: 3.25rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-2xl);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: normal;
+
+  @include a.breakpoint("lg") {
+    inline-size: 11.5rem;
+    block-size: 4rem;
+  }
+}

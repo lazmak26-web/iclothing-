@@ -3,7 +3,6 @@ import "@/styles/globals.scss";
 
 import { Toaster } from "@nuvui/react";
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
 import { cookies, headers } from "next/headers";
 import { AnnouncementBar } from "@/components/announcement-bar/announcement-bar";
 import { CartProvider } from "@/components/cart/cart-provider";
@@ -14,33 +13,9 @@ import { SiteFooter } from "@/components/site-footer/site-footer";
 import { SiteHeader } from "@/components/site-header/site-header";
 import { siteUrl } from "@/env";
 import { CURRENCY_COOKIE, parseCurrency } from "@/lib/currency";
+import { sans, serif } from "@/lib/fonts";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
-
-// Served from the package, so a build never has to reach Google Fonts.
-const sans = localFont({
-  src: "../../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2",
-  weight: "200 800",
-  display: "swap",
-  variable: "--app-font-sans",
-});
-
-const serif = localFont({
-  src: [
-    {
-      path: "../../node_modules/@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2",
-      weight: "300 700",
-      style: "normal",
-    },
-    {
-      path: "../../node_modules/@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-italic.woff2",
-      weight: "300 700",
-      style: "italic",
-    },
-  ],
-  display: "swap",
-  variable: "--app-font-serif",
-});
 
 export async function generateMetadata(): Promise<Metadata> {
   const title = `${site.name} | ${site.tagline}`;

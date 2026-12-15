@@ -1,0 +1,40 @@
+.velocity-marquee {
+  overflow: clip;
+  margin-block-start: var(--app-section-space);
+  padding-block: calc(var(--spacing) * 6);
+  border-block: 1px solid var(--color-border);
+
+  &__track {
+    display: flex;
+    inline-size: max-content;
+    will-change: transform;
+  }
+
+  &__phrase {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--app-font-display);
+    font-size: clamp(2.75rem, 1.6rem + 5.5vw, 7.5rem);
+    font-style: italic;
+    font-weight: var(--font-weight-normal);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  // Every other phrase in outline, upright: the same words in a second voice.
+  &__phrase--outline {
+    color: transparent;
+    font-style: normal;
+    -webkit-text-stroke: max(1px, 0.012em) var(--color-foreground);
+  }
+
+  &__mark {
+    flex: none;
+    inline-size: 0.16em;
+    block-size: 0.16em;
+    margin-inline: 0.55em;
+    border-radius: var(--radius-full);
+    background-color: var(--app-color-accent);
+  }
+}

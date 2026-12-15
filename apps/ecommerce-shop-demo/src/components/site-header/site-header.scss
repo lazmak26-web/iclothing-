@@ -14,11 +14,36 @@
   --nuv-navigation-menu-max-width: 36rem;
   --nuv-navigation-menu-shadow: var(--shadow-xl);
 
+  // The fixed point a page transition moves under (styles/base/_motion.scss).
+  view-transition-name: site-header;
   font-size: var(--text-sm);
   letter-spacing: 0.04em;
+  transition: box-shadow var(--app-duration-fast) var(--app-ease-out);
 
   @include a.breakpoint("lg") {
     --nuv-navbar-gap: calc(var(--spacing) * 8);
+  }
+
+  // Set by SiteMotion: a hairline once the page has moved under the bar…
+  &[data-scrolled] {
+    box-shadow: 0 1px 0 var(--color-border);
+  }
+
+  // …and out of the way while reading down the page, back on the first scroll up.
+  @include a.motion-safe {
+    transition:
+      box-shadow var(--app-duration-fast) var(--app-ease-out),
+      transform 600ms var(--app-ease-out);
+
+    &[data-hidden] {
+      transform: translateY(-100%);
+    }
+  }
+
+  // The narrowest phones (320px): a smaller wordmark and closer actions keep the bar on one
+  // line instead of pushing the menu button off the screen.
+  @media (width < 24rem) {
+    --nuv-navbar-gap: calc(var(--spacing) * 1);
   }
 
   &__brand {
@@ -48,6 +73,10 @@
   &__actions {
     gap: calc(var(--spacing) * 0.5);
     margin-inline-start: auto;
+
+    @media (width < 24rem) {
+      gap: 0;
+    }
   }
 
   // On the narrowest phones search lives in the menu panel, leaving room for the currency.
@@ -122,5 +151,13 @@
 
   &__mobile-rule {
     margin-block: calc(var(--spacing) * 3);
+  }
+
+  // The menu panel's links rise in one after another as it opens (--item is each one's place).
+  @include a.motion-safe {
+    &__mobile-link {
+      animation: app-rise 700ms var(--app-ease-out) backwards;
+      animation-delay: calc(120ms + var(--item, 0) * 35ms);
+    }
   }
 }

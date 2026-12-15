@@ -43,6 +43,17 @@
     }
   }
 
+  // The blind that lifts off each photograph on the first paint (styles/base/_motion.scss).
+  &__figure::after {
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-background);
+    transform: scaleY(0);
+    transform-origin: 50% 0;
+    pointer-events: none;
+    content: "";
+  }
+
   &__image {
     object-fit: cover;
     object-position: 50% 20%;
@@ -85,6 +96,45 @@
     block-size: 1px;
     background-color: var(--app-color-accent);
     content: "";
+  }
+
+  // The entrance, on the first paint and before any JavaScript: the blinds lift, the
+  // photographs settle, the rule draws and the words rise after the title's own reveal.
+  @include a.motion-safe {
+    &__figure::after {
+      animation: app-blind 1200ms var(--app-ease-in-out) 150ms both;
+    }
+
+    &__figure--offset::after {
+      animation-delay: 300ms;
+    }
+
+    &__image {
+      animation: app-settle 1800ms var(--app-ease-out) 150ms backwards;
+    }
+
+    &__eyebrow::before {
+      transform-origin: 0 50%;
+      animation: app-draw 900ms var(--app-ease-out) 300ms backwards;
+    }
+
+    &__eyebrow,
+    &__lede,
+    &__actions {
+      animation: app-rise var(--app-duration-base) var(--app-ease-out) backwards;
+    }
+
+    &__eyebrow {
+      animation-delay: 100ms;
+    }
+
+    &__lede {
+      animation-delay: 450ms;
+    }
+
+    &__actions {
+      animation-delay: 600ms;
+    }
   }
 
   &__title {

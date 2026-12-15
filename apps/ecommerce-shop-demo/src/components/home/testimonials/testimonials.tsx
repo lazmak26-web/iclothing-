@@ -40,8 +40,8 @@ export function Testimonials() {
       />
       <ul className="testimonials__list">
         {notes.map((note) => (
-          <li key={note.name}>
-            <Card className="testimonials__card">
+          <li key={note.name} data-reveal="up">
+            <Card className="testimonials__card" data-spotlight>
               <CardContent className="testimonials__content">
                 <Rating readOnly size="sm" value={note.rating} />
                 <blockquote className="testimonials__quote">

@@ -5,7 +5,15 @@
 // that has to be read. Every text pair keeps 4.5:1, every control edge 3:1.
 :root {
   --app-content-max-width: 90rem;
-  --app-gutter: calc(var(--spacing) * 5);
+  --app-gutter-base: calc(var(--spacing) * 5);
+
+  // Never narrower than a phone's notch or rounded corner on either side: the viewport is
+  // viewport-fit=cover, so in landscape the content would otherwise run under them.
+  --app-gutter: max(
+    var(--app-gutter-base),
+    env(safe-area-inset-left, 0px),
+    env(safe-area-inset-right, 0px)
+  );
   --app-section-space: calc(var(--spacing) * 16);
   --app-header-height: 4.5rem;
 
@@ -70,12 +78,12 @@
   --nuv-toast-radius: var(--radius-md);
 
   @include a.breakpoint("md") {
-    --app-gutter: calc(var(--spacing) * 8);
+    --app-gutter-base: calc(var(--spacing) * 8);
     --app-section-space: calc(var(--spacing) * 24);
   }
 
   @include a.breakpoint("xl") {
-    --app-gutter: calc(var(--spacing) * 12);
+    --app-gutter-base: calc(var(--spacing) * 12);
   }
 }
 

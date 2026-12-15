@@ -1,0 +1,6 @@
+// The box a page is snapshotted as when it leaves or arrives. `overflow: clip` (not hidden)
+// keeps anything wider than the screen from widening the page, without breaking the
+// position: sticky of the product page's info column.
+.page-transition {
+  overflow-x: clip;
+}

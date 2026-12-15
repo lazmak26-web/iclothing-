@@ -32,12 +32,12 @@ export function ProductCard({
     : 0;
 
   return (
-    <article className="product-card">
+    <article className="product-card" data-reveal="up">
       <Link
         className={cx("product-card__link", worn && "product-card__link--worn")}
         href={href(`/products/${product.handle}`)}
       >
-        <div className="product-card__frame">
+        <div className="product-card__frame" data-cursor="View">
           <AspectRatio ratio={4 / 5} className="product-card__media">
             {studio && (
               <Image

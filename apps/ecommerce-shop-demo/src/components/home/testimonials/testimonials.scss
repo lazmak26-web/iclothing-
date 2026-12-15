@@ -19,7 +19,38 @@
   }
 
   &__card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     block-size: 100%;
+  }
+
+  // A soft champagne light where the pointer is, after React Bits' SpotlightCard. SiteMotion
+  // writes --spot-x and --spot-y on the card under a mouse or trackpad; nothing else moves.
+  &__card::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: radial-gradient(
+      26rem circle at var(--spot-x, 50%) var(--spot-y, 0%),
+      color-mix(in oklch, var(--app-color-accent) 26%, transparent),
+      transparent 70%
+    );
+    opacity: 0;
+    pointer-events: none;
+    content: "";
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &__card:hover::before {
+      opacity: 1;
+    }
+  }
+
+  @include a.motion-safe {
+    &__card::before {
+      transition: opacity 500ms var(--app-ease-out);
+    }
   }
 
   &__content {

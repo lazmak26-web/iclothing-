@@ -26,6 +26,11 @@
     @include a.focus-ring(4px);
   }
 
+  &__layer {
+    position: absolute;
+    inset: 0;
+  }
+
   &__image {
     object-fit: cover;
     object-position: 50% 15%;

@@ -18,9 +18,9 @@ export function CategoryTiles({ collections }: { collections: readonly Collectio
       />
       <ul className="category-tiles__list">
         {collections.map((collection) => (
-          <li key={collection.handle} className="category-tiles__item">
+          <li key={collection.handle} className="category-tiles__item" data-reveal="up">
             <Link className="category-tiles__tile" href={href(`/collections/${collection.handle}`)}>
-              <AspectRatio ratio={3 / 4} className="category-tiles__media">
+              <AspectRatio ratio={3 / 4} className="category-tiles__media" data-cursor="Shop">
                 <Image
                   className="category-tiles__image"
                   src={collection.image.src}

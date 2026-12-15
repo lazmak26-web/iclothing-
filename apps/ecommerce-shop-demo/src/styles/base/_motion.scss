@@ -1,0 +1,137 @@
+@use "abstracts" as a;
+
+// The store's motion in CSS: the same curves and timings GSAP uses (src/lib/motion/tokens.ts),
+// the first-paint entrances, and the cross-fade between pages.
+:root {
+  // GSAP "expo.out": a quick start that settles slowly.
+  --app-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  // GSAP "power4.inOut".
+  --app-ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --app-ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --app-duration-fast: 350ms;
+  --app-duration-base: 900ms;
+  --app-duration-slow: 1300ms;
+}
+
+// Entrances that play on the first paint, before any JavaScript, so they never wait on a slow
+// phone's hydration. Each block opts in with `animation-name` under a.motion-safe.
+@keyframes app-rise {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+
+@keyframes app-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+// A blind lifting off a photograph. The photograph itself is painted from the first frame
+// (it's the page's largest paint); only the blind over it moves.
+@keyframes app-blind {
+  from {
+    transform: scaleY(1);
+  }
+
+  to {
+    transform: scaleY(0);
+  }
+}
+
+// A rule drawing itself from its start.
+@keyframes app-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes app-settle {
+  from {
+    transform: scale(1.12);
+  }
+}
+
+// Between pages: React's <ViewTransition> (see components/page-transition) names the
+// animations, the browser plays them. Browsers without view transitions swap pages as before.
+@keyframes app-page-out {
+  to {
+    opacity: 0;
+    translate: 0 -0.75rem;
+  }
+}
+
+@keyframes app-page-in {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+
+@keyframes app-page-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes app-page-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+// Clicks pass through to the live page while a transition plays.
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(.page-exit) {
+  animation: app-page-out 220ms var(--app-ease-in) both;
+}
+
+::view-transition-new(.page-enter) {
+  animation: app-page-in 650ms var(--app-ease-out) 120ms both;
+}
+
+// The header is the fixed point the page moves under.
+::view-transition-group(site-header) {
+  z-index: 1;
+  animation: none;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+// Reduced motion keeps the cross-fade, which moves nothing, and drops the travel.
+@include a.reduced-motion {
+  ::view-transition-old(.page-exit) {
+    animation: app-page-fade-out 150ms linear both;
+  }
+
+  ::view-transition-new(.page-enter) {
+    animation: app-page-fade-in 200ms linear both;
+  }
+}
+
+// A page streaming in behind its skeleton after a client navigation
+// (components/page-transition/streamed.tsx).
+::view-transition-old(.skeleton-exit) {
+  animation: app-page-fade-out 180ms linear both;
+}
+
+::view-transition-new(.content-enter) {
+  animation: app-page-in 600ms var(--app-ease-out) both;
+}
+
+@include a.reduced-motion {
+  ::view-transition-new(.content-enter) {
+    animation: app-page-fade-in 200ms linear both;
+  }
+}

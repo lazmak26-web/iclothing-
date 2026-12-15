@@ -10,6 +10,12 @@
   font-weight: var(--font-weight-bold);
   letter-spacing: normal;
 
+  // Leaves room for the actions beside it on a 320px phone (see site-header.scss).
+  @media (width < 24rem) {
+    inline-size: 7rem;
+    block-size: 2.75rem;
+  }
+
   @include a.breakpoint("lg") {
     inline-size: 11.5rem;
     block-size: 4rem;

@@ -13,10 +13,10 @@ import {
 import type { Metadata } from "next";
 import Form from "next/form";
 import Link from "next/link";
-import { Suspense } from "react";
 import { CatalogHeader } from "@/components/catalog-header/catalog-header";
 import { CatalogToolbar } from "@/components/catalog-toolbar/catalog-toolbar";
 import { CatalogSkeleton } from "@/components/page-skeleton/page-skeleton";
+import { Streamed } from "@/components/page-transition/streamed";
 import { ProductGrid } from "@/components/product-grid/product-grid";
 import { searchProducts } from "@/lib/catalog";
 import { parseSearchParams } from "@/lib/catalog/query";
@@ -42,13 +42,13 @@ export async function generateMetadata({ searchParams }: PageProps<"/search">): 
   });
 }
 
-// The URL is read inside a Suspense boundary, so a navigation shows the skeleton at once and
+// The URL is read inside a Suspense boundary (Streamed), so a navigation shows the skeleton at once and
 // the page streams in behind it. The HTML still carries the whole page for search engines.
 export default function SearchPage(props: PageProps<"/search">) {
   return (
-    <Suspense fallback={<CatalogSkeleton label="Searching the collection" />}>
+    <Streamed fallback={<CatalogSkeleton label="Searching the collection" />}>
       <Search {...props} />
-    </Suspense>
+    </Streamed>
   );
 }
 

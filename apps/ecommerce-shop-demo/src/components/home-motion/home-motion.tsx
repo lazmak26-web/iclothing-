@@ -1,12 +1,12 @@
 "use client";
 
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SplitText } from "gsap/SplitText";
-import { useEffect } from "react";
+import { isAhead } from "@/lib/motion/effects";
+import { gsap, SplitText } from "@/lib/motion/gsap";
+import { useMotion } from "@/lib/motion/use-motion";
 
-// The home page's scroll effects. The markup is complete without them: nothing is hidden in
-// the HTML or CSS, and with reduced motion none of this runs.
+// The home page's own scroll effects; the reveals every page shares are SiteMotion's. The
+// markup is complete without them: nothing is hidden in the HTML or CSS, and with reduced
+// motion none of this runs.
 
 /** Garments hang from the rail: scrolling the page, or sliding the rail, sets them swinging. */
 function swingGarments(root: HTMLElement) {
@@ -72,42 +72,9 @@ function swingGarments(root: HTMLElement) {
   };
 }
 
-/** Below the first screen, and not yet scrolled past: safe to hide without a flash. */
-const isAhead = (element: Element) => element.getBoundingClientRect().top > window.innerHeight;
-
-function revealSections() {
-  const pick = (selector: string) => gsap.utils.toArray<HTMLElement>(selector).filter(isAhead);
-
-  const items = pick(
-    ".section-heading__text, .category-tiles__tile, .product-rail .product-card, .product-grid .product-card, .editorial__content > *, .split-banners__banner, .testimonials__card, .manifesto__body",
-  );
-  gsap.set(items, { autoAlpha: 0, y: 28 });
-  ScrollTrigger.batch(items, {
-    start: "top 92%",
-    once: true,
-    onEnter: (batch) =>
-      gsap.to(batch, {
-        autoAlpha: 1,
-        y: 0,
-        duration: 0.8,
-        ease: "power3.out",
-        stagger: 0.07,
-        clearProps: "opacity,visibility,transform",
-      }),
-  });
-
-  // The big photograph opens like a curtain.
-  for (const figure of pick(".editorial__figure")) {
-    gsap.from(figure, {
-      clipPath: "inset(0% 0% 100% 0%)",
-      duration: 1.1,
-      ease: "power3.inOut",
-      clearProps: "clipPath",
-      scrollTrigger: { trigger: figure, start: "top 80%", once: true },
-    });
-  }
-
-  for (const figure of pick(".manifesto__figure")) {
+/** The house's numbers count up from nothing as they come into view. */
+function countFigures() {
+  for (const figure of gsap.utils.toArray<HTMLElement>(".manifesto__figure").filter(isAhead)) {
     gsap.from(figure, {
       textContent: 0,
       duration: 1.2,
@@ -133,32 +100,26 @@ function inkManifesto() {
 }
 
 export function HomeMotion() {
-  useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger, SplitText);
-    const media = gsap.matchMedia();
-
-    media.add("(prefers-reduced-motion: no-preference)", () => {
-      const panel = document.querySelector<HTMLElement>(".hanging-panel");
-      const stopSwing = panel ? swingGarments(panel) : undefined;
-      revealSections();
-      const stopInk = inkManifesto();
-      return () => {
-        stopSwing?.();
-        stopInk();
-      };
-    });
+  useMotion(({ desktop }) => {
+    const panel = document.querySelector<HTMLElement>(".hanging-panel");
+    const stopSwing = panel ? swingGarments(panel) : undefined;
+    countFigures();
+    const stopInk = inkManifesto();
 
     // Side by side, the two hero photographs drift apart.
-    media.add("(prefers-reduced-motion: no-preference) and (min-width: 64rem)", () => {
+    if (desktop) {
       gsap.to(".hero__figure--offset", {
         y: -72,
         ease: "none",
         scrollTrigger: { trigger: ".hero", start: "top center", end: "bottom top", scrub: true },
       });
-    });
+    }
 
-    return () => media.revert();
-  }, []);
+    return () => {
+      stopSwing?.();
+      stopInk();
+    };
+  });
 
   return null;
 }

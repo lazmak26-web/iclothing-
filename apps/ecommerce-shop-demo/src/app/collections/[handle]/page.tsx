@@ -2,11 +2,11 @@ import { Button, Empty, EmptyActions, EmptyDescription, EmptyTitle } from "@nuvu
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { CatalogHeader } from "@/components/catalog-header/catalog-header";
 import { CatalogToolbar } from "@/components/catalog-toolbar/catalog-toolbar";
 import { JsonLd } from "@/components/json-ld/json-ld";
 import { CatalogSkeleton } from "@/components/page-skeleton/page-skeleton";
+import { Streamed } from "@/components/page-transition/streamed";
 import { ProductGrid } from "@/components/product-grid/product-grid";
 import {
   getCollection,
@@ -50,13 +50,13 @@ export async function generateMetadata({
   });
 }
 
-// The URL is read inside a Suspense boundary, so a navigation shows the skeleton at once and
+// The URL is read inside a Suspense boundary (Streamed), so a navigation shows the skeleton at once and
 // the page streams in behind it. The HTML still carries the whole page for search engines.
 export default function CollectionPage(props: PageProps<"/collections/[handle]">) {
   return (
-    <Suspense fallback={<CatalogSkeleton />}>
+    <Streamed fallback={<CatalogSkeleton />}>
       <Collection {...props} />
-    </Suspense>
+    </Streamed>
   );
 }
 

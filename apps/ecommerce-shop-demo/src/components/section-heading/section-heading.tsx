@@ -32,14 +32,22 @@ export function SectionHeading({
   return (
     <header className={cx("section-heading", `section-heading--${align}`, className)}>
       <div className="section-heading__text">
-        {eyebrow && <p className="section-heading__eyebrow">{eyebrow}</p>}
-        <Heading id={id} className="section-heading__title">
+        {eyebrow && (
+          <p className="section-heading__eyebrow" data-reveal="up">
+            {eyebrow}
+          </p>
+        )}
+        <Heading id={id} className="section-heading__title" data-reveal="lines">
           {title}
         </Heading>
-        {description && <p className="section-heading__description">{description}</p>}
+        {description && (
+          <p className="section-heading__description" data-reveal="up">
+            {description}
+          </p>
+        )}
       </div>
       {action && (
-        <Link className="section-heading__action" href={href(action.href)}>
+        <Link className="section-heading__action" href={href(action.href)} data-reveal="up">
           {action.label}
           <ArrowRightIcon size={16} className="section-heading__arrow" />
         </Link>

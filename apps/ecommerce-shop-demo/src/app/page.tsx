@@ -6,6 +6,7 @@ import { Hero } from "@/components/home/hero/hero";
 import { Manifesto } from "@/components/home/manifesto/manifesto";
 import { SplitBanners } from "@/components/home/split-banners/split-banners";
 import { Testimonials } from "@/components/home/testimonials/testimonials";
+import { VelocityMarquee } from "@/components/home/velocity-marquee/velocity-marquee";
 import { HomeMotion } from "@/components/home-motion/home-motion";
 import { JsonLd } from "@/components/json-ld/json-ld";
 import { ProductGrid } from "@/components/product-grid/product-grid";
@@ -69,6 +70,8 @@ export default async function HomePage() {
         cta={{ label: "Explore outerwear", href: "/collections/jackets" }}
         products={outerwear}
       />
+
+      <VelocityMarquee phrases={["Quiet luxury", "Made to move", "Limited runs", "Made to last"]} />
 
       {women && men && (
         <SplitBanners

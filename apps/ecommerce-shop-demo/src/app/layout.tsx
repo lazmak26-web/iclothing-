@@ -9,8 +9,10 @@ import { CartProvider } from "@/components/cart/cart-provider";
 import { CurrencyProvider } from "@/components/currency/currency-provider";
 import { JsonLd } from "@/components/json-ld/json-ld";
 import { NonceProvider } from "@/components/nonce-provider/nonce-provider";
+import { PageTransition } from "@/components/page-transition/page-transition";
 import { SiteFooter } from "@/components/site-footer/site-footer";
 import { SiteHeader } from "@/components/site-header/site-header";
+import { SiteMotion } from "@/components/site-motion/site-motion";
 import { SmoothScroll } from "@/components/smooth-scroll/smooth-scroll";
 import { siteUrl } from "@/env";
 import { CURRENCY_COOKIE, parseCurrency } from "@/lib/currency";
@@ -66,6 +68,9 @@ export const viewport: Viewport = {
     { media: "(prefers-color-scheme: dark)", color: site.themeColor.dark },
   ],
   colorScheme: "light dark",
+  // The page runs under a phone's rounded corners and notch; --app-gutter keeps the content
+  // clear of them (env(safe-area-inset-*) in globals.scss).
+  viewportFit: "cover",
 };
 
 // Every response carries a fresh CSP nonce, so pages render per request instead of from a
@@ -94,11 +99,12 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
               <AnnouncementBar />
               <SiteHeader />
               <main id="main" className="site-main" tabIndex={-1}>
-                {children}
+                <PageTransition>{children}</PageTransition>
               </main>
               <SiteFooter />
               <Toaster />
               <SmoothScroll />
+              <SiteMotion />
             </CartProvider>
           </CurrencyProvider>
         </NonceProvider>

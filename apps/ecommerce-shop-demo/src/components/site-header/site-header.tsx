@@ -17,6 +17,7 @@ import {
 } from "@nuvui/react";
 import Image from "next/image";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { BrandLogo } from "@/components/brand-logo/brand-logo";
 import { CartSheet } from "@/components/cart/cart-sheet";
 import { CurrencySwitcher } from "@/components/currency/currency-switcher";
@@ -74,6 +75,9 @@ const houseLinks = [
   { label: "Shipping & returns", href: "/policies/shipping-returns" },
   { label: "Search", href: "/search" },
 ] as const satisfies readonly NavLink[];
+
+/** Its place in the menu panel's staggered entrance (site-header.scss). */
+const stagger = (index: number) => ({ "--item": index }) as CSSProperties;
 
 interface PanelProps {
   title: string;
@@ -205,16 +209,28 @@ export function SiteHeader() {
         <NavbarMenu label="Menu" side="start">
           <nav aria-label="Main" className="site-header__mobile">
             <p className="site-header__mobile-title">Shop</p>
-            {mobileLinks.map((link) => (
+            {mobileLinks.map((link, index) => (
               <NavbarLink key={link.href} asChild>
-                <Link href={href(link.href)}>{link.label}</Link>
+                <Link
+                  className="site-header__mobile-link"
+                  href={href(link.href)}
+                  style={stagger(index)}
+                >
+                  {link.label}
+                </Link>
               </NavbarLink>
             ))}
             <Separator className="site-header__mobile-rule" />
             <p className="site-header__mobile-title">The house</p>
-            {houseLinks.map((link) => (
+            {houseLinks.map((link, index) => (
               <NavbarLink key={link.href} asChild>
-                <Link href={href(link.href)}>{link.label}</Link>
+                <Link
+                  className="site-header__mobile-link"
+                  href={href(link.href)}
+                  style={stagger(mobileLinks.length + index)}
+                >
+                  {link.label}
+                </Link>
               </NavbarLink>
             ))}
           </nav>

@@ -32,22 +32,34 @@ export function Editorial({
 }: EditorialProps) {
   return (
     <section className={cx("editorial", reverse && "editorial--reverse")} aria-labelledby={id}>
-      <div className="editorial__figure">
-        <Image
-          className="editorial__image"
-          src={image.src}
-          alt={image.alt}
-          fill
-          sizes="(min-width: 64rem) 50vw, 100vw"
-        />
+      <div className="editorial__figure" data-reveal="image">
+        {/* Drifts against the scroll inside the frame, on wide screens. */}
+        <div className="editorial__layer" data-parallax="0.14">
+          <Image
+            className="editorial__image"
+            src={image.src}
+            alt={image.alt}
+            fill
+            sizes="(min-width: 64rem) 50vw, 100vw"
+          />
+        </div>
       </div>
       <div className="editorial__content">
-        <p className="editorial__eyebrow">{eyebrow}</p>
-        <h2 id={id} className="editorial__title">
+        <p className="editorial__eyebrow" data-reveal="up">
+          {eyebrow}
+        </p>
+        <h2 id={id} className="editorial__title" data-reveal="lines">
           {title}
         </h2>
-        <p className="editorial__body">{body}</p>
-        <Button asChild intent="secondary" className="cta cta--quiet editorial__cta">
+        <p className="editorial__body" data-reveal="up">
+          {body}
+        </p>
+        <Button
+          asChild
+          intent="secondary"
+          className="cta cta--quiet editorial__cta"
+          data-reveal="up"
+        >
           <Link href={href(cta.href)}>
             <CtaLabel>{cta.label}</CtaLabel>
           </Link>

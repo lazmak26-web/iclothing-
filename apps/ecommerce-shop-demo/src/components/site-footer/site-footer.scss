@@ -4,7 +4,8 @@
   display: grid;
   gap: calc(var(--spacing) * 12);
   margin-block-start: var(--app-section-space);
-  padding: calc(var(--spacing) * 12) var(--app-bleed-padding) calc(var(--spacing) * 10);
+  padding: calc(var(--spacing) * 12) var(--app-bleed-padding)
+    calc(var(--spacing) * 10 + env(safe-area-inset-bottom, 0px));
   border-block-start: 1px solid var(--color-border);
   background-color: var(--color-muted);
   color: var(--color-foreground);

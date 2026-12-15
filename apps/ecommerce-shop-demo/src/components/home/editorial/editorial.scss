@@ -21,6 +21,11 @@
     background-color: var(--app-color-canvas);
   }
 
+  &__layer {
+    position: absolute;
+    inset: 0;
+  }
+
   &__image {
     object-fit: cover;
   }

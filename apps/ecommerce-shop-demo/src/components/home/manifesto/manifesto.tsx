@@ -15,7 +15,7 @@ export function Manifesto() {
       <h2 id="manifesto-title" className="manifesto__title">
         We make fewer pieces, <em>and we make them properly.</em>
       </h2>
-      <p className="manifesto__body">
+      <p className="manifesto__body" data-reveal="up">
         Every garment begins as a single question: what would make this better to move in, and
         better to live in? The answer is rarely more. It is a cleaner seam, a denser fleece, a
         sleeve cut to follow the arm.{" "}
@@ -26,7 +26,7 @@ export function Manifesto() {
       <Separator className="manifesto__rule" />
       <dl className="manifesto__facts">
         {facts.map((fact) => (
-          <div key={fact.label} className="manifesto__fact">
+          <div key={fact.label} className="manifesto__fact" data-reveal="up">
             <dt className="manifesto__label">{fact.label}</dt>
             <dd className="manifesto__figure">{fact.figure}</dd>
           </div>

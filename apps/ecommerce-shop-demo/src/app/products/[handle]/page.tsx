@@ -2,10 +2,10 @@ import { GemIcon, RotateCcwIcon, TruckIcon } from "@nuvui/icons";
 import { Badge, Rating } from "@nuvui/react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { Money } from "@/components/currency/money";
 import { JsonLd } from "@/components/json-ld/json-ld";
 import { ProductSkeleton } from "@/components/page-skeleton/page-skeleton";
+import { Streamed } from "@/components/page-transition/streamed";
 import { Price } from "@/components/price/price";
 import { ProductDetails } from "@/components/product-details/product-details";
 import { ProductGallery } from "@/components/product-gallery/product-gallery";
@@ -60,13 +60,13 @@ export async function generateMetadata({
   };
 }
 
-// The URL is read inside a Suspense boundary, so a navigation shows the skeleton at once and
+// The URL is read inside a Suspense boundary (Streamed), so a navigation shows the skeleton at once and
 // the page streams in behind it. The HTML still carries the whole page for search engines.
 export default function ProductPage(props: PageProps<"/products/[handle]">) {
   return (
-    <Suspense fallback={<ProductSkeleton />}>
+    <Streamed fallback={<ProductSkeleton />}>
       <Product {...props} />
-    </Suspense>
+    </Streamed>
   );
 }
 

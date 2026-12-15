@@ -2,9 +2,9 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@n
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { JsonLd } from "@/components/json-ld/json-ld";
 import { TextSkeleton } from "@/components/page-skeleton/page-skeleton";
+import { Streamed } from "@/components/page-transition/streamed";
 import { SiteBreadcrumb } from "@/components/site-breadcrumb/site-breadcrumb";
 import { pageMetadata } from "@/lib/metadata";
 import { type Policy, policies } from "@/lib/policies";
@@ -32,13 +32,13 @@ export async function generateMetadata({
   });
 }
 
-// The URL is read inside a Suspense boundary, so a navigation shows the skeleton at once and
+// The URL is read inside a Suspense boundary (Streamed), so a navigation shows the skeleton at once and
 // the page streams in behind it. The HTML still carries the whole page for search engines.
 export default function PolicyPage(props: PageProps<"/policies/[slug]">) {
   return (
-    <Suspense fallback={<TextSkeleton />}>
+    <Streamed fallback={<TextSkeleton />}>
       <PolicyContent {...props} />
-    </Suspense>
+    </Streamed>
   );
 }
 

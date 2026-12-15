@@ -17,14 +17,23 @@ export function SplitBanners({ banners, label }: { banners: readonly Banner[]; l
   return (
     <section className="split-banners" aria-label={label}>
       {banners.map((banner) => (
-        <Link key={banner.href} className="split-banners__banner" href={href(banner.href)}>
-          <Image
-            className="split-banners__image"
-            src={banner.image.src}
-            alt={banner.image.alt}
-            fill
-            sizes="(min-width: 48rem) 50vw, 100vw"
-          />
+        <Link
+          key={banner.href}
+          className="split-banners__banner"
+          href={href(banner.href)}
+          data-reveal="image"
+          data-cursor="Shop"
+        >
+          {/* Drifts against the scroll inside the frame, on wide screens. */}
+          <span className="split-banners__layer" data-parallax="0.1">
+            <Image
+              className="split-banners__image"
+              src={banner.image.src}
+              alt={banner.image.alt}
+              fill
+              sizes="(min-width: 48rem) 50vw, 100vw"
+            />
+          </span>
           <span className="split-banners__scrim" />
           <span className="split-banners__text">
             <span className="split-banners__title">{banner.title}</span>

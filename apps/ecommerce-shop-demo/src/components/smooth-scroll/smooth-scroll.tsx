@@ -1,31 +1,47 @@
 "use client";
 
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
+import { gsap, registerMotion, ScrollTrigger } from "@/lib/motion/gsap";
+import { MEDIA } from "@/lib/motion/tokens";
 import "lenis/dist/lenis.css";
 
-// Wheel scrolling with a little glide, on GSAP's clock so scroll effects stay in step with it.
-// Touch keeps the phone's own scrolling, which is already smooth and never lags the finger.
+let instance: Lenis | null = null;
+
+/** The page's Lenis while the glide is on (a mouse or trackpad, motion allowed), else null. */
+export function getLenis(): Lenis | null {
+  return instance;
+}
+
+// Wheel and trackpad scrolling with a little glide, on GSAP's ticker so that Lenis and every
+// scroll effect move in the same frame: one requestAnimationFrame loop for the whole page.
+//
+// Touch screens keep the phone's own scrolling, which is already smooth and never lags the
+// finger (Lenis wouldn't smooth it anyway), and they're spared a loop that runs every frame.
 export function SmoothScroll() {
   const pathname = usePathname();
-  const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
+    registerMotion();
     const media = gsap.matchMedia();
 
-    media.add("(prefers-reduced-motion: no-preference)", () => {
+    media.add(`${MEDIA.motion} and ${MEDIA.finePointer}`, () => {
       const lenis = new Lenis({
+        autoRaf: false,
         lerp: 0.11,
+        // In-page links glide too, and stop clear of the sticky header (Lenis honours each
+        // target's scroll-margin-top, set in base/_elements.scss).
         anchors: true,
+        // A link to another page stops the glide, so it can't drag the new page along.
+        stopInertiaOnNavigate: true,
+        // A rail or carousel that scrolls sideways keeps its own wheel.
+        allowNestedScroll: true,
         // Drawers and menus scroll by themselves.
         prevent: (node) =>
           node.closest('[role="dialog"], [role="menu"], [role="listbox"]') !== null,
       });
-      lenisRef.current = lenis;
+      instance = lenis;
       lenis.on("scroll", ScrollTrigger.update);
       const tick = (time: number) => lenis.raf(time * 1000);
       gsap.ticker.add(tick);
@@ -40,25 +56,27 @@ export function SmoothScroll() {
       const observer = new MutationObserver(syncLock);
       observer.observe(body, { attributeFilter: ["style", "data-scroll-locked"] });
 
+      // Back and Forward restore their own position; Lenis follows it instead of fighting it.
+      const onPopState = () => lenis.reset();
+      window.addEventListener("popstate", onPopState);
+
       return () => {
+        window.removeEventListener("popstate", onPopState);
         observer.disconnect();
         gsap.ticker.remove(tick);
         lenis.destroy();
-        lenisRef.current = null;
+        instance = null;
       };
     });
 
     return () => media.revert();
   }, []);
 
-  // A glide still running when the page changes would drag the new page along.
+  // A navigation from code (a search, a sort) isn't a link click: stop any glide still running
+  // where the router puts the page, then measure the new page's triggers.
   // biome-ignore lint/correctness/useExhaustiveDependencies: runs once for every new path
   useEffect(() => {
-    const lenis = lenisRef.current;
-    if (lenis && !lenis.isStopped) {
-      lenis.stop();
-      lenis.start();
-    }
+    instance?.reset();
     const frame = requestAnimationFrame(() => ScrollTrigger.refresh());
     return () => cancelAnimationFrame(frame);
   }, [pathname]);

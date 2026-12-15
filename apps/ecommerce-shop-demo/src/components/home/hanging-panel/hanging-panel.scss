@@ -1,28 +1,21 @@
 @use "abstracts" as a;
 
-// Oak slats and a brass rail. The wall keeps its daylight colors in the dark theme, like the
-// photographs, so a black hoodie never disappears into it.
+// An oak wall with a brass rail, rendered in 3D, under a glass header. The wall keeps its own
+// light in the dark theme, like the photographs, so a black hoodie never disappears into it.
 .hanging-panel {
-  --panel-oak: oklch(83% 0.035 75deg);
-  --panel-oak-light: oklch(87% 0.03 78deg);
-  --panel-groove: oklch(68% 0.04 70deg);
   --panel-brass: oklch(62% 0.095 78deg);
-  --panel-brass-light: oklch(86% 0.07 88deg);
-  --panel-shadow: oklch(30% 0.03 60deg / 34%);
-  --panel-paper: oklch(98.5% 0.006 85deg);
+  --panel-shadow: oklch(22% 0.04 55deg / 42%);
+  --panel-shadow-far: oklch(22% 0.04 55deg / 38%);
+  --panel-wood-end: oklch(55% 0.06 62deg);
   --panel-ink: oklch(19% 0.008 60deg);
   --panel-column: 9.5rem;
-  --panel-rail-y: 2.75rem;
 
-  margin-block-end: calc(var(--spacing) * 8);
-  background: repeating-linear-gradient(
-    to bottom,
-    var(--panel-oak-light) 0,
-    var(--panel-oak) 4.75rem,
-    var(--panel-groove) 4.75rem,
-    var(--panel-groove) 5rem
-  );
-  box-shadow: inset 0 -1rem 2rem -1.5rem var(--panel-shadow);
+  // Where the rail is in the render: its center sits 116px from the top.
+  --panel-rail-y: 7.25rem;
+
+  // The wall carries on behind the header.
+  margin-block: calc(var(--app-header-height) * -1) calc(var(--spacing) * 8);
+  background: var(--panel-wood-end) url("/panel/wall.webp") 50% 0 / 96rem 44rem repeat-x;
 
   @include a.breakpoint("lg") {
     --panel-column: minmax(0, 1fr);
@@ -44,16 +37,6 @@
     }
   }
 
-  &__wall::before {
-    position: absolute;
-    inset-block-start: var(--panel-rail-y);
-    inset-inline: 0;
-    block-size: 0.625rem;
-    background: linear-gradient(var(--panel-brass-light), var(--panel-brass) 60%);
-    box-shadow: 0 0.6rem 0.5rem -0.1rem var(--panel-shadow);
-    content: "";
-  }
-
   &__rail,
   &__shelf {
     display: grid;
@@ -68,7 +51,7 @@
   }
 
   &__rail {
-    padding-block: calc(var(--panel-rail-y) - 0.3rem) calc(var(--spacing) * 8);
+    padding-block: calc(var(--panel-rail-y) - 0.55rem) calc(var(--spacing) * 8);
   }
 
   &__item {
@@ -110,10 +93,7 @@
   &__hanger {
     display: block;
     inline-size: 100%;
-    fill: none;
-    stroke: var(--panel-brass);
-    stroke-linecap: round;
-    stroke-width: 5;
+    block-size: auto;
   }
 
   &__garment {
@@ -122,7 +102,16 @@
     inline-size: 100%;
     block-size: auto;
     margin-block-start: -20%;
-    filter: drop-shadow(0.35rem 0.6rem 0.45rem var(--panel-shadow));
+
+    // Close where the cloth touches the wall, and long below it: the lamps are high.
+    filter: drop-shadow(0 0.3rem 0.3rem var(--panel-shadow))
+      drop-shadow(0 2.2rem 0.9rem var(--panel-shadow-far));
+  }
+
+  // A hood comes up over the arms of the hanger.
+  &__garment--hoodies,
+  &__garment--jackets {
+    margin-block-start: -23%;
   }
 
   &__garment--pants {
@@ -146,8 +135,11 @@
     inset-inline: 0;
     inset-block-start: 8.5rem;
     block-size: 0.75rem;
-    background: linear-gradient(var(--panel-brass-light), var(--panel-brass));
-    box-shadow: 0 0.7rem 0.6rem var(--panel-shadow);
+    background-color: var(--app-glass-bg);
+    box-shadow:
+      inset 0 1px 0 var(--app-glass-edge),
+      0 1rem 1rem var(--panel-shadow);
+    backdrop-filter: var(--app-glass-filter);
     content: "";
   }
 
@@ -171,10 +163,10 @@
     display: grid;
     gap: calc(var(--spacing) * 0.5);
     padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
-    border-radius: var(--radius-sm);
-    background-color: var(--panel-paper);
+    border-radius: var(--app-glass-radius);
     font-size: var(--text-sm);
-    box-shadow: 0 0.2rem 0.4rem var(--panel-shadow);
+
+    @include a.glass;
   }
 
   &__name {

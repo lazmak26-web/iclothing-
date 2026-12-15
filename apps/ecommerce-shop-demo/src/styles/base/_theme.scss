@@ -53,6 +53,16 @@
   --app-color-neon: oklch(50% 0.24 300deg);
   --app-color-neon-foreground: oklch(99% 0.005 300deg);
 
+  // Frosted glass, see the glass mixin. Opaque enough for ink to keep 4.5:1 on any photograph.
+  --app-glass-bg: oklch(98.5% 0.006 85deg / 62%);
+  --app-glass-edge: oklch(100% 0 0deg / 75%);
+  --app-glass-filter: blur(14px) saturate(160%);
+  --app-glass-shadow: oklch(22% 0.03 60deg / 18%);
+  --app-glass-hover: oklch(19% 0.008 60deg / 7%);
+  --app-glass-radius: 0.75rem;
+  --app-glass-dark: oklch(16% 0.01 60deg / 38%);
+  --app-glass-dark-edge: oklch(100% 0 0deg / 28%);
+
   // For text laid over a photograph.
   --app-color-inverse: oklch(98.2% 0.005 85deg);
   --app-color-scrim: oklch(14% 0.008 60deg / 72%);

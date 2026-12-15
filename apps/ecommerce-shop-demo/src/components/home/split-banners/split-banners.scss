@@ -52,7 +52,11 @@
     display: grid;
     position: relative;
     gap: calc(var(--spacing) * 2);
-    padding: calc(var(--spacing) * 8);
+    margin: calc(var(--spacing) * 4);
+    padding: calc(var(--spacing) * 5) calc(var(--spacing) * 6);
+    border-radius: var(--app-glass-radius);
+
+    @include a.glass(dark);
   }
 
   &__title {

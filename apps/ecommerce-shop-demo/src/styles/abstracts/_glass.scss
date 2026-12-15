@@ -1,0 +1,25 @@
+// Frosted glass over a photograph or the page scrolling behind. For a box that holds something
+// fixed or opens a menu, put it on a pseudo-element: backdrop-filter would contain those.
+@mixin glass($tone: light) {
+  @if $tone == dark {
+    border: 1px solid var(--app-glass-dark-edge);
+    background-color: var(--app-glass-dark);
+  } @else {
+    border: 1px solid var(--app-glass-edge);
+    background-color: var(--app-glass-bg);
+  }
+
+  box-shadow: 0 0.5rem 1.5rem var(--app-glass-shadow);
+  backdrop-filter: var(--app-glass-filter);
+
+  // For those who asked their device for less see-through.
+  @media (prefers-reduced-transparency: reduce) {
+    @if $tone == dark {
+      background-color: var(--app-color-scrim);
+    } @else {
+      background-color: var(--color-background);
+    }
+
+    backdrop-filter: none;
+  }
+}

@@ -11,7 +11,7 @@ genders:    men, women, unisex, youth
 """
 import json, re, shutil, sys
 from pathlib import Path
-from PIL import Image, ImageOps
+from PIL import Image, ImageChops, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 APP = ROOT / "apps/ecommerce-shop-demo"
@@ -43,9 +43,22 @@ def trim(image):
     return cut
 
 
+def light_from_above(cutout):
+    """The panel's lamps: warm and bright on the shoulders, falling off towards the hem."""
+    ramp = Image.new("RGB", (1, cutout.height))
+    for y in range(cutout.height):
+        t = y / max(cutout.height - 1, 1)
+        level = 1 - 0.24 * t ** 1.3
+        ramp.putpixel((0, y), tuple(round(255 * level * c) for c in (1, 0.975, 0.935)))
+    lit = ImageChops.multiply(cutout.convert("RGB"), ramp.resize(cutout.size))
+    lit.putalpha(cutout.getchannel("A"))
+    return lit
+
+
 def write_rail(handle, cutout, rail):
     cutout = cutout.copy()
     cutout.thumbnail((640, 800), Image.LANCZOS)
+    cutout = light_from_above(cutout)
     cutout.save(PUBLIC / handle / "hang.webp", quality=88)
     rail[handle] = {"width": cutout.width, "height": cutout.height}
 

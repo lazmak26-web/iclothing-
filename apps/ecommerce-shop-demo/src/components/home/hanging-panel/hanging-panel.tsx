@@ -7,14 +7,15 @@ import "./hanging-panel.scss";
 
 function Hanger({ clips }: { clips: boolean }) {
   return (
-    <svg className="hanging-panel__hanger" viewBox="0 0 200 92" aria-hidden="true">
-      <path d="M100 52V36c0-7 13-9 13-20a13 13 0 0 0-26 0" />
-      {clips ? (
-        <path d="M30 60h140M46 60v24M154 60v24" />
-      ) : (
-        <path d="M100 52 72 72h56z" strokeLinejoin="round" />
-      )}
-    </svg>
+    <Image
+      className="hanging-panel__hanger"
+      src={clips ? "/panel/hanger-clips.webp" : "/panel/hanger.webp"}
+      alt=""
+      width={800}
+      height={368}
+      sizes="(min-width: 64rem) 12vw, 38vw"
+      loading="eager"
+    />
   );
 }
 
@@ -27,7 +28,7 @@ function Tag({ product }: Pick<RailProduct, "product">) {
   );
 }
 
-// The shop wall at the top of the home page: garments on a rail, sneakers on the shelf below.
+// The shop wall at the top of the home page, rendered by tools/render_panel.py: garments on a rail, sneakers on the shelf below.
 export function HangingPanel({
   products: { hanging, shelf },
 }: {
